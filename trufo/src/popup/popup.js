@@ -1,28 +1,28 @@
 'use strict';
 
 const API = 'https://trufo.maimons.dev';
-const AUTH_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+const AUTH_DURATION_MS = 24 * 60 * 60 * 1000; // matches server session lifetime
 
 // ─── Storage helpers ──────────────────────────────────────────────────────────
 
 async function getAuth() {
-  const data = await chrome.storage.local.get(['trufo_email', 'trufo_secret', 'trufo_expiry']);
-  if (data.trufo_email && data.trufo_secret && data.trufo_expiry > Date.now()) {
-    return { email: data.trufo_email, secret: data.trufo_secret };
+  const data = await chrome.storage.local.get(['trufo_email', 'trufo_session', 'trufo_expiry']);
+  if (data.trufo_email && data.trufo_session && data.trufo_expiry > Date.now()) {
+    return { email: data.trufo_email, session: data.trufo_session };
   }
   return null;
 }
 
-async function saveAuth(email, secret) {
+async function saveAuth(email, session) {
   await chrome.storage.local.set({
     trufo_email: email,
-    trufo_secret: secret,
+    trufo_session: session,
     trufo_expiry: Date.now() + AUTH_DURATION_MS,
   });
 }
 
 async function clearAuth() {
-  await chrome.storage.local.remove(['trufo_email', 'trufo_secret', 'trufo_expiry']);
+  await chrome.storage.local.remove(['trufo_email', 'trufo_session', 'trufo_expiry']);
 }
 
 async function savePendingEmail(email) {
@@ -154,7 +154,7 @@ document.getElementById('btn-verify').addEventListener('click', async () => {
     if (data.error || !data.verified) {
       showError('auth-error', data.error || 'Verification failed.');
     } else {
-      await saveAuth(email, data.userSecret);
+      await saveAuth(data.email, data.session);
       await clearPendingEmail();
       enterCreateView(email);
     }
@@ -208,8 +208,9 @@ document.getElementById('btn-create').addEventListener('click', async () => {
       content,
       ttlHours,
       oneTimeAccess,
+      email: auth.email,
       ownerEmail: auth.email,
-      secret: auth.secret,
+      session: auth.session,
     });
 
     if (data.error) {

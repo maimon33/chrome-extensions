@@ -2,12 +2,12 @@
 
 Create and share encrypted secrets from any tab without leaving your browser.
 
-The extension talks directly to [trufo.maimons.dev](https://trufo.maimons.dev) — your auth session is stored locally for up to 30 days so you're never more than two clicks away from sharing a secret.
+The extension talks directly to [trufo.maimons.dev](https://trufo.maimons.dev) — your auth session is stored locally for up to 24 hours so you're never more than two clicks away from sharing a secret.
 
 ## Features
 
 - **Quick create** — name, content, TTL, and optional one-time access from a compact popup
-- **Persistent auth** — sign in once, stay signed in for up to 30 days per browser profile
+- **Persistent auth** — sign in once, stay signed in for up to 24 hours per browser profile
 - **Copy to clipboard** — access URL is ready to paste the moment the secret is created
 - **Open Trufo** — one-click jump to the full manage page for viewing and deleting secrets
 
@@ -15,7 +15,7 @@ The extension talks directly to [trufo.maimons.dev](https://trufo.maimons.dev) �
 
 1. Click the Trufo icon in your toolbar
 2. Enter your email — a verification code is sent via [trufo.maimons.dev](https://trufo.maimons.dev)
-3. Enter the code — you're signed in for 30 days
+3. Enter the code — you're signed in for 24 hours
 4. Fill in a name, paste your secret, pick an expiry → **Create Secret**
 5. Copy the access URL and share it
 
